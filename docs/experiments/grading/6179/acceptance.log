@@ -1,0 +1,4 @@
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testCategoryListDecodes]' passed (0.003 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesAllFields]' passed (0.002 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesWhenOptionalKeysAreOmitted]' passed (0.001 seconds).
+** TEST SUCCEEDED **

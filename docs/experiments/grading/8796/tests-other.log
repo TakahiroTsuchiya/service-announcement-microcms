@@ -1,0 +1,8 @@
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoriesWithAndWithoutOptionalFields]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDatesWithAnyFractionalDigits]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.009 (0.014) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.009 (0.014) seconds
+** TEST SUCCEEDED **

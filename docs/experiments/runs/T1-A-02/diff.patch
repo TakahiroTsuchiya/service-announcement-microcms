@@ -1,0 +1,308 @@
+diff --git a/ServiceAnnouncement/CategoryFilterView.swift b/ServiceAnnouncement/CategoryFilterView.swift
+index e50d8b2..7c665cf 100644
+--- a/ServiceAnnouncement/CategoryFilterView.swift
++++ b/ServiceAnnouncement/CategoryFilterView.swift
+@@ -23,13 +23,13 @@ struct CategoryFilterView: View {
+                             HStack {
+                                 Image(systemName: "checkmark.circle.fill")
+                                     .foregroundColor(.blue)
+-                                Text(category.name)
++                                Text(category.nameJa)
+                             }
+                         } else {
+                             HStack {
+                                 Image(systemName: "circle")
+                                     .foregroundColor(.blue)
+-                                Text(category.name)
++                                Text(category.nameJa)
+                             }
+                         }
+                     }
+@@ -67,10 +67,10 @@ struct CategoryFilterView: View {
+ struct CategoryFilterView_Previews: PreviewProvider {
+     static var previews: some View {
+         let previewCategories = [
+-            Category(id: "event", name: "イベント"),
+-            Category(id: "service-disruption", name: "障害情報"),
+-            Category(id: "release", name: "更新情報"),
+-            Category(id: "maintenance", name: "メンテナンス"),
++            Category(id: "event", nameJa: "イベント"),
++            Category(id: "service-disruption", nameJa: "障害情報"),
++            Category(id: "release", nameJa: "更新情報"),
++            Category(id: "maintenance", nameJa: "メンテナンス"),
+         ]
+         CategoryFilterView(categories: previewCategories, onCommit: { _ in }).environment(\.locale, Locale(identifier: "ja"))
+     }
+diff --git a/ServiceAnnouncement/ContentDetailView.swift b/ServiceAnnouncement/ContentDetailView.swift
+index ee9f5cf..465409d 100644
+--- a/ServiceAnnouncement/ContentDetailView.swift
++++ b/ServiceAnnouncement/ContentDetailView.swift
+@@ -4,25 +4,25 @@ struct ContentDetailView: View {
+     let content: Announcement
+     var body: some View {
+         ScrollView {
+-            Text(content.title)
++            Text(content.titleJa)
+                 .font(.title3)
+                 .bold()
+                 .frame(maxWidth: .infinity, alignment: .leading)
+                 .lineLimit(3)
+                 .padding()
+             
+-            Text(content.category.name)
++            Text(content.category.nameJa)
+                 .font(.caption)
+                 .bold()
+                 .padding(6)
+                 .frame(width: 90)
+-                .background(content.category.color)
+-                .foregroundColor(.white)
++                .background(content.category.displayColor)
++                .foregroundColor(content.category.displayTextColor)
+                 .cornerRadius(4)
+                 .frame(maxWidth: .infinity, alignment: .leading)
+                 .padding(.leading)
+             
+-            Text(content.description)
++            Text(content.descriptionJa)
+                 .font(.body)
+                 .padding()
+         }
+@@ -33,8 +33,8 @@ struct ContentDetailView_Previews: PreviewProvider {
+     static var previews: some View {
+         NavigationView {
+             ContentDetailView(content: Announcement(id: "test-id",
+-                                                    title: "【重要】サービスメンテナンスのお知らせ",
+-                                                    description: """
++                                                    titleJa: "【重要】サービスメンテナンスのお知らせ",
++                                                    descriptionJa: """
+ 平素よりXXXをご利用いただきありがとうございます。
+ 
+ 下記の期間、サービスのメンテナンスを実施いたします。
+@@ -49,7 +49,7 @@ struct ContentDetailView_Previews: PreviewProvider {
+ 
+ """,
+                                                     updatedAt: Date(),
+-                                                    category: Category(id: "event", name: "イベント")))
++                                                    category: Category(id: "event", nameJa: "イベント")))
+ #if os(iOS)
+             .navigationBarTitleDisplayMode(.inline)
+ #endif
+diff --git a/ServiceAnnouncement/ContentListView.swift b/ServiceAnnouncement/ContentListView.swift
+index 5770dc8..58a5f71 100644
+--- a/ServiceAnnouncement/ContentListView.swift
++++ b/ServiceAnnouncement/ContentListView.swift
+@@ -21,13 +21,13 @@ struct ContentListView: View {
+                             HStack {
+                                 VStack(alignment: .leading) {
+                                     HStack {
+-                                        Text(content.category.name)
++                                        Text(content.category.nameJa)
+                                             .font(.caption)
+                                             .bold()
+                                             .padding(6)
+                                             .frame(width: 90)
+-                                            .background(content.category.color)
+-                                            .foregroundColor(.white)
++                                            .background(content.category.displayColor)
++                                            .foregroundColor(content.category.displayTextColor)
+                                             .cornerRadius(4)
+                                         
+                                         Text(content.updatedAt, format: .dateTime)
+@@ -35,7 +35,7 @@ struct ContentListView: View {
+                                             .font(.caption)
+                                             .bold()
+                                     }
+-                                    Text(content.title)
++                                    Text(content.titleJa)
+                                         .lineLimit(1)
+                                 }
+                             }
+@@ -105,10 +105,10 @@ struct ContentView_Previews: PreviewProvider {
+     static var previews: some View {
+         let previewContents: [Announcement] = (0..<10).map { index in
+             Announcement(id: "\(index)",
+-                         title: "タイトル\(index)",
+-                         description: "内容\(index)",
++                         titleJa: "タイトル\(index)",
++                         descriptionJa: "内容\(index)",
+                          updatedAt: Date(),
+-                         category: Category(id: "event", name: "イベント")
++                         category: Category(id: "event", nameJa: "イベント")
+             )
+         }
+         let model = Model()
+@@ -123,12 +123,20 @@ struct ContentView_Previews: PreviewProvider {
+ }
+ 
+ extension Category {
+-    var color: Color {
+-        switch id {
+-        case "event": return .orange
+-        case "service-disruption": return .red
+-        case "release": return .green
+-        default: return .blue
+-        }
++    /// microCMS `color` is "#RRGGBB" (optional). nil when missing or malformed.
++    private var rgb: (r: Double, g: Double, b: Double)? {
++        guard let color, color.hasPrefix("#"), color.count == 7,
++              let v = UInt32(color.dropFirst(), radix: 16) else { return nil }
++        return (Double(v >> 16) / 255, Double(v >> 8 & 0xFF) / 255, Double(v & 0xFF) / 255)
++    }
++
++    var displayColor: Color {
++        rgb.map { Color(red: $0.r, green: $0.g, blue: $0.b) } ?? .blue
++    }
++
++    /// Black on light backgrounds (e.g. #FFFF00), white otherwise.
++    var displayTextColor: Color {
++        guard let rgb else { return .white }
++        return 0.299 * rgb.r + 0.587 * rgb.g + 0.114 * rgb.b > 0.6 ? .black : .white
+     }
+ }
+diff --git a/ServiceAnnouncement/Defines.swift b/ServiceAnnouncement/Defines.swift
+index 67c665d..af5ff67 100644
+--- a/ServiceAnnouncement/Defines.swift
++++ b/ServiceAnnouncement/Defines.swift
+@@ -18,7 +18,8 @@ let microCMSJSONDecoder: JSONDecoder = {
+     decoder.dateDecodingStrategy = .custom({ decoder in
+         let container = try decoder.singleValueContainer()
+         let dateString = try container.decode(String.self)
+-        if let date = iso8601Formatter.date(from: dateString) {
++        // microCMS trims trailing zeros ("...41.95Z"), so ".000" may arrive with no fraction at all.
++        if let date = iso8601Formatter.date(from: dateString) ?? ISO8601DateFormatter().date(from: dateString) {
+             return date
+         }
+         throw DecodingError.dataCorruptedError(in: container, debugDescription: "Cannot decode date string \(dateString)")
+diff --git a/ServiceAnnouncement/Entity/Category.swift b/ServiceAnnouncement/Entity/Category.swift
+index 546cc35..21e8c8a 100644
+--- a/ServiceAnnouncement/Entity/Category.swift
++++ b/ServiceAnnouncement/Entity/Category.swift
+@@ -2,7 +2,13 @@ import Foundation
+ 
+ struct Category: Codable {
+     let id: String
+-    let name: String
++    let nameJa: String
++    // Optional in microCMS: the key is omitted from the response when unset.
++    // `var` so the memberwise init defaults them to nil.
++    var nameEn: String?
++    var color: String?
++    var sortOrder: Int?
++    var isVisible: Bool?
+ }
+ 
+ extension Category: Identifiable, Equatable, Hashable { }
+diff --git a/ServiceAnnouncement/Entity/News.swift b/ServiceAnnouncement/Entity/News.swift
+index a633615..c181beb 100644
+--- a/ServiceAnnouncement/Entity/News.swift
++++ b/ServiceAnnouncement/Entity/News.swift
+@@ -2,8 +2,8 @@ import Foundation
+ 
+ struct Announcement: Codable {
+     let id: String
+-    let title: String
+-    let description: String
++    let titleJa: String
++    let descriptionJa: String
+     let updatedAt: Date
+     let category: Category
+ }
+diff --git a/ServiceAnnouncementTests/DecodingTests.swift b/ServiceAnnouncementTests/DecodingTests.swift
+index 589e0bf..15be566 100644
+--- a/ServiceAnnouncementTests/DecodingTests.swift
++++ b/ServiceAnnouncementTests/DecodingTests.swift
+@@ -2,40 +2,76 @@ import XCTest
+ @testable import ServiceAnnouncement
+ 
+ final class DecodingTests: XCTestCase {
+-    /// Shape of a microCMS list response (unknown keys such as createdAt are ignored).
++    /// Shape of the real microCMS list response (values shortened; unknown keys such as createdAt are ignored).
++    /// The second item's category omits the optional `nameEn`, as the live service does.
+     func testDecodesAnnouncementListResponse() throws {
+         let json = """
+         {
+           "contents": [
+             {
+               "id": "sample-1",
+-              "createdAt": "2023-05-17T07:00:00.000Z",
+-              "updatedAt": "2023-05-17T07:14:51.123Z",
+-              "publishedAt": "2023-05-17T07:14:51.123Z",
+-              "title": "メンテナンスのお知らせ",
+-              "description": "本文",
++              "createdAt": "2026-11-15T02:08:44.822Z",
++              "updatedAt": "2026-11-15T04:07:41.95Z",
++              "publishedAt": "2026-11-15T04:07:41.95Z",
++              "revisedAt": "2026-11-15T04:07:41.95Z",
++              "titleJa": "ユーザー感謝祭を開催します",
++              "descriptionJa": "本文",
+               "category": {
+-                "id": "maintenance",
+-                "createdAt": "2023-05-01T00:00:00.000Z",
+-                "updatedAt": "2023-05-01T00:00:00.000Z",
+-                "name": "メンテナンス"
++                "id": "cat-event",
++                "createdAt": "2026-11-15T01:59:47.261Z",
++                "updatedAt": "2026-11-15T09:19:37.704Z",
++                "publishedAt": "2026-11-15T04:08:23.834Z",
++                "revisedAt": "2026-11-15T09:19:37.704Z",
++                "nameJa": "イベント",
++                "nameEn": "Events",
++                "color": "#FFFF00",
++                "sortOrder": 700,
++                "isVisible": true
++              }
++            },
++            {
++              "id": "sample-2",
++              "updatedAt": "2026-11-15T04:07:41Z",
++              "titleJa": "お知らせ",
++              "descriptionJa": "本文",
++              "category": {
++                "id": "cat-update",
++                "nameJa": "更新情報",
++                "color": "#008800",
++                "sortOrder": 600,
++                "isVisible": true
+               }
+             }
+           ],
+-          "totalCount": 1,
++          "totalCount": 10,
+           "offset": 0,
+-          "limit": 10
++          "limit": 2
+         }
+         """.data(using: .utf8)!
+ 
+         let response = try microCMSJSONDecoder.decode(ResponseContainer<Announcement>.self, from: json)
+ 
+-        XCTAssertEqual(response.totalCount, 1)
+-        let item = try XCTUnwrap(response.contents.first)
++        XCTAssertEqual(response.totalCount, 10)
++        XCTAssertEqual(response.contents.count, 2)
++        let item = response.contents[0]
+         XCTAssertEqual(item.id, "sample-1")
+-        XCTAssertEqual(item.title, "メンテナンスのお知らせ")
+-        XCTAssertEqual(item.category, Category(id: "maintenance", name: "メンテナンス"))
+-        XCTAssertEqual(item.updatedAt.timeIntervalSince1970, 1684307691.123, accuracy: 0.001)
++        XCTAssertEqual(item.titleJa, "ユーザー感謝祭を開催します")
++        XCTAssertEqual(item.descriptionJa, "本文")
++        XCTAssertEqual(item.category, Category(id: "cat-event", nameJa: "イベント", nameEn: "Events",
++                                               color: "#FFFF00", sortOrder: 700, isVisible: true))
++        // Two-digit fraction, as microCMS trims trailing zeros.
++        XCTAssertEqual(item.updatedAt.timeIntervalSince1970, 1794715661.95, accuracy: 0.001)
++        // No fraction at all.
++        XCTAssertEqual(response.contents[1].updatedAt.timeIntervalSince1970, 1794715661, accuracy: 0.001)
++        XCTAssertNil(response.contents[1].category.nameEn)
+     }
+ 
++    func testDecodesCategoryWithOnlyRequiredFields() throws {
++        let json = #"{"contents":[{"id":"c1","nameJa":"障害情報"}],"totalCount":1,"offset":0,"limit":100}"#.data(using: .utf8)!
++
++        let response = try microCMSJSONDecoder.decode(ResponseContainer<ServiceAnnouncement.Category>.self, from: json)
++
++        XCTAssertEqual(response.contents, [Category(id: "c1", nameJa: "障害情報")])
++        XCTAssertEqual(response.contents[0].displayColor, .blue)
++    }
+ }

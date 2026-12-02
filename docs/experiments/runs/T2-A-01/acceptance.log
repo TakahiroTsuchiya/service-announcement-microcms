@@ -1,0 +1,24 @@
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testCategoryListDecodes]' passed (0.003 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesAllFields]' passed (0.003 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesWhenOptionalKeysAreOmitted]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.006 (0.009) seconds
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testCategoriesQueryUsesSortOrderAndVisibility]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testFallsBackOnMissingOrInvalidColor]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testParsesHexColor]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testTextColorFollowsContrast]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testUnmappableAnnouncementsAreDropped]' passed (0.001 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBFallsBackOnMissingOrMalformed]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBParsesHex]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testCategoriesQueryItems]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testModelHidesCategoriesThatAreNotVisible]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testUsesWhiteTextFollowsWCAGContrast]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testVisibleAnnouncementsDropsUnmatchedCategoriesAndKeepsOrder]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.003 (0.005) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoryListWithMissingOptionalKeys]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDatesWithShortOrNoFraction]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.003) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.016 (0.023) seconds
+	 Executed 17 tests, with 0 failures (0 unexpected) in 0.016 (0.024) seconds
+** TEST SUCCEEDED **

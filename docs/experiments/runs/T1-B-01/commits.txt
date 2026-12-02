@@ -1,0 +1,1 @@
+769cdad fix: sync Codable models with live microCMS schema (titleJa/descriptionJa/nameJa + optional category fields)

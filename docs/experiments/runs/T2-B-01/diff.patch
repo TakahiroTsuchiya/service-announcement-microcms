@@ -1,0 +1,261 @@
+diff --git a/ServiceAnnouncement.xcodeproj/project.pbxproj b/ServiceAnnouncement.xcodeproj/project.pbxproj
+index 1b43f09..0f18016 100644
+--- a/ServiceAnnouncement.xcodeproj/project.pbxproj
++++ b/ServiceAnnouncement.xcodeproj/project.pbxproj
+@@ -21,6 +21,7 @@
+ 		DDEFD6AC29F7B0640026780D /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFD6AB29F7B0640026780D /* Category.swift */; };
+ 		DDEFD6AF29F7B47E0026780D /* CategoryFilterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFD6AE29F7B47E0026780D /* CategoryFilterView.swift */; };
+ 		DDEFD6B129F7BFC20026780D /* ResponseContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFD6B029F7BFC20026780D /* ResponseContainer.swift */; };
++		F305794D3CC46B9B4E9A47EB /* CategoryDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30A82C405DE41FBC1DD2FDAC /* CategoryDisplayTests.swift */; };
+ /* End PBXBuildFile section */
+ 
+ /* Begin PBXContainerItemProxy section */
+@@ -34,6 +35,7 @@
+ /* End PBXContainerItemProxy section */
+ 
+ /* Begin PBXFileReference section */
++		30A82C405DE41FBC1DD2FDAC /* CategoryDisplayTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CategoryDisplayTests.swift; sourceTree = "<group>"; };
+ 		751C975E43200FD97BA8C2EA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+ 		80084AA104CA0D6ACB516702 /* Secrets.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+ 		A11217B73C9E5373E2E84937 /* ServiceAnnouncementTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ServiceAnnouncementTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+@@ -154,6 +156,7 @@
+ 			children = (
+ 				E8B966792D1CF36289194203 /* DecodingTests.swift */,
+ 				F5F6F0D0D445B436944D569A /* AcceptanceT1Tests.swift */,
++				30A82C405DE41FBC1DD2FDAC /* CategoryDisplayTests.swift */,
+ 			);
+ 			name = ServiceAnnouncementTests;
+ 			path = ServiceAnnouncementTests;
+@@ -268,6 +271,7 @@
+ 			files = (
+ 				445BCD3960ABA119705EF23D /* DecodingTests.swift in Sources */,
+ 				A8BCFB8473EA2B986277FFC3 /* AcceptanceT1Tests.swift in Sources */,
++				F305794D3CC46B9B4E9A47EB /* CategoryDisplayTests.swift in Sources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+diff --git a/ServiceAnnouncement/ContentDetailView.swift b/ServiceAnnouncement/ContentDetailView.swift
+index 35e263f..465409d 100644
+--- a/ServiceAnnouncement/ContentDetailView.swift
++++ b/ServiceAnnouncement/ContentDetailView.swift
+@@ -17,7 +17,7 @@ struct ContentDetailView: View {
+                 .padding(6)
+                 .frame(width: 90)
+                 .background(content.category.displayColor)
+-                .foregroundColor(.white)
++                .foregroundColor(content.category.displayTextColor)
+                 .cornerRadius(4)
+                 .frame(maxWidth: .infinity, alignment: .leading)
+                 .padding(.leading)
+diff --git a/ServiceAnnouncement/ContentListView.swift b/ServiceAnnouncement/ContentListView.swift
+index 845c441..b1fff1c 100644
+--- a/ServiceAnnouncement/ContentListView.swift
++++ b/ServiceAnnouncement/ContentListView.swift
+@@ -16,7 +16,8 @@ struct ContentListView: View {
+         NavigationSplitView(sidebar: {
+             List(selection: $selectedContent) {
+                 if !model.isFetching, let contentsResponse = model.contentsResponse {
+-                    ForEach(contentsResponse.contents) { content in
++                    let announcements = model.visibleAnnouncements
++                    ForEach(announcements) { content in
+                         NavigationLink(value: content, label: {
+                             HStack {
+                                 VStack(alignment: .leading) {
+@@ -27,7 +28,7 @@ struct ContentListView: View {
+                                             .padding(6)
+                                             .frame(width: 90)
+                                             .background(content.category.displayColor)
+-                                            .foregroundColor(.white)
++                                            .foregroundColor(content.category.displayTextColor)
+                                             .cornerRadius(4)
+                                         
+                                         Text(content.updatedAt, format: .dateTime)
+@@ -41,7 +42,7 @@ struct ContentListView: View {
+                             }
+                         })
+                         .onAppear {
+-                            if content == contentsResponse.contents.last,
++                            if content == announcements.last,
+                                contentsResponse.totalCount != contentsResponse.contents.count {
+                                 Task {
+                                     await model.fetchNextNews()
+@@ -123,12 +124,10 @@ struct ContentView_Previews: PreviewProvider {
+ }
+ 
+ extension Category {
+-    /// Badge color from the CMS `color` field ("#RRGGBB"); blue when unset or malformed.
+     var displayColor: Color {
+-        guard let color, color.count == 7, color.hasPrefix("#"),
+-              let rgb = UInt32(color.dropFirst(), radix: 16) else { return .blue }
+-        return Color(red: Double(rgb >> 16 & 0xFF) / 255,
+-                     green: Double(rgb >> 8 & 0xFF) / 255,
+-                     blue: Double(rgb & 0xFF) / 255)
++        let rgb = backgroundRGB
++        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
+     }
++
++    var displayTextColor: Color { usesWhiteText ? .white : .black }
+ }
+diff --git a/ServiceAnnouncement/Entity/Category.swift b/ServiceAnnouncement/Entity/Category.swift
+index b866bd5..3af83ee 100644
+--- a/ServiceAnnouncement/Entity/Category.swift
++++ b/ServiceAnnouncement/Entity/Category.swift
+@@ -20,3 +20,34 @@ struct Category: Codable {
+ }
+ 
+ extension Category: Identifiable, Equatable, Hashable { }
++
++struct RGB: Equatable {
++    var red: Double
++    var green: Double
++    var blue: Double
++}
++
++extension Category {
++    static let fallbackRGB = RGB(red: 0, green: 0.478, blue: 1)
++
++    /// Badge background from the CMS `color` field ("#RRGGBB"); `fallbackRGB` when unset or malformed.
++    var backgroundRGB: RGB {
++        // The utf8/isHexDigit checks reject what UInt32(_:radix:) alone would accept ("+12345") or misread.
++        guard let color, color.hasPrefix("#"), color.utf8.count == 7,
++              color.dropFirst().allSatisfy(\.isHexDigit),
++              let value = UInt32(color.dropFirst(), radix: 16) else { return Self.fallbackRGB }
++        return RGB(red: Double(value >> 16 & 0xFF) / 255,
++                   green: Double(value >> 8 & 0xFF) / 255,
++                   blue: Double(value & 0xFF) / 255)
++    }
++
++    /// White text when its WCAG 2.x contrast ratio against the background is at least 4.5, otherwise black.
++    var usesWhiteText: Bool {
++        func linear(_ c: Double) -> Double {
++            c <= 0.03928 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
++        }
++        let rgb = backgroundRGB
++        let luminance = 0.2126 * linear(rgb.red) + 0.7152 * linear(rgb.green) + 0.0722 * linear(rgb.blue)
++        return 1.05 / (luminance + 0.05) >= 4.5
++    }
++}
+diff --git a/ServiceAnnouncement/Model.swift b/ServiceAnnouncement/Model.swift
+index e682cab..7b1adbc 100644
+--- a/ServiceAnnouncement/Model.swift
++++ b/ServiceAnnouncement/Model.swift
+@@ -9,6 +9,27 @@ final class Model: ObservableObject {
+     @Published var filteredCategories: [Category] = []
+     
+     var isFilteredByCategory: Bool { !filteredCategories.isEmpty }
++
++    /// Announcements whose category is in the fetched (visible) category list.
++    var visibleAnnouncements: [Announcement] {
++        Self.visibleAnnouncements(contentsResponse?.contents ?? [],
++                                  visibleCategoryIDs: Set(categoriesResponse?.contents.map(\.id) ?? []))
++    }
++
++    /// Visible categories only, in `sortOrder` ascending order (both done by the API).
++    // ponytail: single page of 100; paginate if visible categories ever exceed 100.
++    nonisolated static func categoriesQueryItems() -> [URLQueryItem] {
++        [
++            .init(name: "limit", value: "100"),
++            .init(name: "orders", value: "sortOrder"),
++            .init(name: "filters", value: "isVisible[equals]true"),
++        ]
++    }
++
++    /// microCMS cannot filter by a field of the referenced category, so hidden ones are dropped here.
++    nonisolated static func visibleAnnouncements(_ announcements: [Announcement], visibleCategoryIDs: Set<String>) -> [Announcement] {
++        announcements.filter { visibleCategoryIDs.contains($0.category.id) }
++    }
+     
+     func fetchFirstContents() async {
+         isFetching = true
+@@ -23,6 +44,7 @@ final class Model: ObservableObject {
+         } catch {
+             print("fetch first contents error: ", error.localizedDescription)
+         }
++        if visibleAnnouncements.isEmpty { await fetchNextNews() }
+     }
+     
+     private func fetchAnnouncements(offset: Int) async throws -> ResponseContainer<Announcement> {
+@@ -45,9 +67,7 @@ final class Model: ObservableObject {
+     
+     private func fetchCategories() async throws -> ResponseContainer<Category> {
+         var components = URLComponents(string: "https://\(microCMSServiceDomain).microcms.io/api/v1/categories")!
+-        components.queryItems = [
+-            .init(name: "limit", value: "100"),
+-        ]
++        components.queryItems = Self.categoriesQueryItems()
+         
+         var request = URLRequest(url: components.url!)
+         request.addValue(microCMSAPIKey.value, forHTTPHeaderField: microCMSAPIKey.key)
+@@ -63,13 +83,18 @@ final class Model: ObservableObject {
+         } catch {
+             print(error)
+         }
++        if visibleAnnouncements.isEmpty { await fetchNextNews() }
+     }
+     
++    /// Loads further pages until at least one more visible row arrives (a page may be entirely hidden) or none remain.
+     func fetchNextNews() async {
++        let visibleCount = visibleAnnouncements.count
+         do {
+-            if let contentsResponse {
+-                let response = try await fetchAnnouncements(offset: contentsResponse.contents.count)
+-                self.contentsResponse?.contents.append(contentsOf: response.contents)
++            while let current = contentsResponse, current.contents.count < current.totalCount,
++                  visibleAnnouncements.count == visibleCount {
++                let response = try await fetchAnnouncements(offset: current.contents.count)
++                if response.contents.isEmpty { break }
++                contentsResponse?.contents.append(contentsOf: response.contents)
+             }
+         } catch {
+             print(error)
+diff --git a/ServiceAnnouncementTests/CategoryDisplayTests.swift b/ServiceAnnouncementTests/CategoryDisplayTests.swift
+new file mode 100644
+index 0000000..aec5370
+--- /dev/null
++++ b/ServiceAnnouncementTests/CategoryDisplayTests.swift
+@@ -0,0 +1,45 @@
++import XCTest
++@testable import ServiceAnnouncement
++
++final class CategoryDisplayTests: XCTestCase {
++    private func category(_ color: String?, id: String = "c") -> ServiceAnnouncement.Category {
++        .init(id: id, nameJa: "名前", color: color)
++    }
++
++    func testBackgroundRGBParsesHex() {
++        XCTAssertEqual(category("#FF8000").backgroundRGB, RGB(red: 1, green: 128.0 / 255, blue: 0))
++        XCTAssertEqual(category("#00ff00").backgroundRGB, RGB(red: 0, green: 1, blue: 0))
++    }
++
++    func testBackgroundRGBFallsBackOnMissingOrMalformed() {
++        let fallback = RGB(red: 0, green: 0.478, blue: 1)
++        for color in [nil, "", "FF8000", "#FFF", "#GGGGGG", "#+12345", "#FF80001", " #FF8000", "#１２３４５６"] {
++            XCTAssertEqual(category(color).backgroundRGB, fallback, "\(color ?? "nil")")
++        }
++    }
++
++    func testUsesWhiteTextFollowsContrastThreshold() {
++        XCTAssertTrue(category("#000000").usesWhiteText)
++        XCTAssertFalse(category("#FFFFFF").usesWhiteText)
++        XCTAssertFalse(category("#FFCC00").usesWhiteText)
++        // Either side of 4.5:1 for white text: #767676 = 4.54, #777777 = 4.48.
++        XCTAssertTrue(category("#767676").usesWhiteText)
++        XCTAssertFalse(category("#777777").usesWhiteText)
++        // The fallback blue is 4.02:1 against white, so it gets black text.
++        XCTAssertFalse(category(nil).usesWhiteText)
++    }
++
++    func testCategoriesQueryItems() {
++        let items = Model.categoriesQueryItems()
++        XCTAssertTrue(items.contains(URLQueryItem(name: "orders", value: "sortOrder")))
++        XCTAssertTrue(items.contains(URLQueryItem(name: "filters", value: "isVisible[equals]true")))
++    }
++
++    func testVisibleAnnouncementsDropsUnmappedCategoriesAndKeepsOrder() {
++        let all = ["a", "hidden", "b", "a"].enumerated().map { index, categoryID in
++            Announcement(id: "\(index)", titleJa: "", descriptionJa: "", updatedAt: Date(), category: category(nil, id: categoryID))
++        }
++        XCTAssertEqual(Model.visibleAnnouncements(all, visibleCategoryIDs: ["a", "b"]).map(\.id), ["0", "2", "3"])
++        XCTAssertEqual(Model.visibleAnnouncements(all, visibleCategoryIDs: []), [])
++    }
++}

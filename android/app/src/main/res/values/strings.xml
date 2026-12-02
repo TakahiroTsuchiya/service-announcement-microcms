@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">microCMS お知らせ</string>
+    <string name="app_title">microCMS for お知らせ</string>
+    <string name="filter">フィルター</string>
+    <string name="cancel">キャンセル</string>
+    <string name="done">完了</string>
+    <string name="load_failed">お知らせを取得できませんでした</string>
+    <string name="reload">再読み込み</string>
+    <string name="no_announcements">お知らせはありません</string>
+    <string name="pinned">固定</string>
+    <string name="back">戻る</string>
+    <string name="select_announcement">お知らせを選んでください</string>
+</resources>

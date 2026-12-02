@@ -1,0 +1,12 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"apiFields\":[{\"fieldId\":\"titleJa\",\"name\":\"タイトル\",\"kind\":\"text\",\"description\":null,\"required\":true,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"isUnique\":false,\"initialValue\":null},{\"fieldId\":\"descriptionJa\",\"name\":\"詳細\",\"kind\":\"textArea\",\"description\":null,\"required\":true,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"initialValue\":null},{\"fieldId\":\"category\",\"name\":\"カテゴリー\",\"kind\":\"relation\",\"description\":null,\"required\":true,\"listViewFieldId\":\"DEFAULT\",\"referencedApiEndpoint\":\"categories\"}],\"customFields\":[]}"
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 8
+}

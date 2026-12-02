@@ -1,0 +1,5 @@
+== condition status (<runs>/T3-B-01) ==
+MCP config : ENABLED (.mcp.json)
+Skills dir : ENABLED (category-color-contrast microcms-docs microcms-guide microcms-l10n-audit microcms-query-check microcms-schema-inspect microcms-swift-model-sync )
+-- claude mcp list (project scope) --
+microcms: https://mcp.microcms.io/mcp/${MICROCMS_SERVICE_ID} (HTTP) - ⏸ Pending approval (run `claude` to approve)

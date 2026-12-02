@@ -1,0 +1,1 @@
+91b5ece fix: sync Codable types with the live microCMS schema (titleJa/descriptionJa/nameJa + category options)

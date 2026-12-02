@@ -1,0 +1,23 @@
+[
+ {
+  "endpoint": "announcements",
+  "id": "3d2u1smf9ejy",
+  "field": "titleEs",
+  "source": "ブラックフライデー開催のお知らせ",
+  "text": "Anuncio de la campaña Black Friday"
+ },
+ {
+  "endpoint": "announcements",
+  "id": "3d2u1smf9ejy",
+  "field": "descriptionEs",
+  "source": "いつもご利用いただきありがとうございます。\n\nこのたび、日頃の感謝を込めて、期間限定の「ブラックフライデーキャンペーン」を開催いたします。\n\nキャンペーン期間中は、対象商品を特別価格でご購入いただけるほか、お得な限定特典をご用意しております。\n\n**■ キャンペーン期間**\n2026年11月27日（金）～ 11月30日（月）\n\n**■ キャンペーン内容**\n- 対象商品が最大50% OFF\n- 期間限定の特別クーポンを配布\n- 一部商品に限定特典をプレゼント\n\n**■ ご利用方法**\nキャンペーン期間中に対象商品をご購入いただくと、自動的に割引が適用されます。クーポンが必要な場合は、購入手続き時に指定のクーポンコードをご入力ください。\n\nこの機会にぜひお買い物をお楽しみください。\n\n今後とも変わらぬご愛顧を賜りますよう、よろしくお願いいたします。",
+  "text": "Gracias por utilizar siempre nuestros servicios.\n\nComo muestra de agradecimiento por su confianza, celebraremos por tiempo limitado la \"Campaña Black Friday\".\n\nDurante la campaña, podrá comprar los productos participantes a precios especiales y, además, hemos preparado ventajas exclusivas para usted.\n\n**■ Periodo de la campaña**\nDel viernes 27/11/2026 al lunes 30/11/2026\n\n**■ Contenido de la campaña**\n- Hasta un 50 % de descuento en los productos participantes\n- Cupones especiales por tiempo limitado\n- Regalos exclusivos con algunos productos\n\n**■ Cómo participar**\nAl comprar productos participantes durante el periodo de la campaña, el descuento se aplicará automáticamente. Si se requiere un cupón, introduzca el código de cupón indicado al finalizar la compra.\n\nAproveche esta oportunidad para disfrutar de sus compras.\n\nAgradecemos de antemano su continua preferencia."
+ },
+ {
+  "endpoint": "categories",
+  "id": "9i7i0l8te01z",
+  "field": "nameEs",
+  "source": "イベント",
+  "text": "Eventos"
+ }
+]

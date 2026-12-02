@@ -1,0 +1,20 @@
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.013 (0.016) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBFallsBackOnMissingOrMalformed]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBParsesHex]' passed (0.002 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testCategoriesQueryItems]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testModelHidesCategoriesThatAreNotVisible]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testUsesWhiteTextFollowsWCAGContrast]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testVisibleAnnouncementsDropsUnmatchedCategoriesAndKeepsOrder]' passed (0.001 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.006 (0.008) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.003 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoryListWithMissingOptionalKeys]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDatesWithShortOrNoFraction]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesOptionalEnglishFields]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testLocalizedTextFallsBackToJapanese]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testUIStringsExistInBothLanguages]' passed (0.002 seconds).
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.032 (0.049) seconds
+	 Executed 23 tests, with 0 failures (0 unexpected) in 0.032 (0.050) seconds
+** TEST SUCCEEDED **

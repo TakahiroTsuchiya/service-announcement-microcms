@@ -1,0 +1,1 @@
+36bb5f6 feat: manage category color, order and visibility from microCMS (T2)

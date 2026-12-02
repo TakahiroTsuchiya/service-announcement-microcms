@@ -1,0 +1,17 @@
+{
+  "result": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {
+      "tools": {
+        "listChanged": true
+      }
+    },
+    "serverInfo": {
+      "name": "microcms-mcp-server",
+      "version": "0.0.0"
+    },
+    "instructions": "Manage content in a single microCMS service: inspect and create APIs (content models), read / create / update content in both draft and published states, upload media, and look up members.\n\nContent field keys are defined per API, not fixed. Before reading or writing content, call microcms_get_api_list to find the endpoint and microcms_get_api_info to confirm its field definitions.\n\nEvery tool operates on the service this server is connected to; the service cannot be chosen per call."
+  },
+  "jsonrpc": "2.0",
+  "id": 1
+}

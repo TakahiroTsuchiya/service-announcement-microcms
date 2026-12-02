@@ -1,0 +1,6 @@
+"コンテンツID
+※空欄で構いません。特定の値を設定したい場合に入力してください。",nameJa,nameEn,nameEs,color,sortOrder,isVisible
+incident,障害情報,,,#FF8800,200,true
+maintenance,メンテナンス,Maintenance,,#0000FF,400,true
+update,更新情報,,,#008800,600,true
+event,イベント,Events,,#FFFF00,700,true

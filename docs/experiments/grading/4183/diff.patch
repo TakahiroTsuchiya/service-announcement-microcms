@@ -1,0 +1,290 @@
+diff --git a/ServiceAnnouncement.xcodeproj/project.pbxproj b/ServiceAnnouncement.xcodeproj/project.pbxproj
+index 1b0e214..e721b0c 100644
+--- a/ServiceAnnouncement.xcodeproj/project.pbxproj
++++ b/ServiceAnnouncement.xcodeproj/project.pbxproj
+@@ -11,6 +11,7 @@
+ 		445BCD3960ABA119705EF23D /* DecodingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8B966792D1CF36289194203 /* DecodingTests.swift */; };
+ 		4D73F3E0D9A64DA4A20DFA69 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 751C975E43200FD97BA8C2EA /* Foundation.framework */; };
+ 		A8BCFB8473EA2B986277FFC3 /* AcceptanceT1Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5F6F0D0D445B436944D569A /* AcceptanceT1Tests.swift */; };
++		ADBE6439A037EF7C2E0EAEE6 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 11514D913A736D15946816E4 /* Localizable.strings */; };
+ 		C0C82A047D0EEC3CDF9874DC /* CategoryDisplayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DD384719EBE21379C7996A8 /* CategoryDisplayTests.swift */; };
+ 		DDEFD69529F79DDE0026780D /* ServiceAnnouncementApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFD69429F79DDE0026780D /* ServiceAnnouncementApp.swift */; };
+ 		DDEFD69729F79DDE0026780D /* ContentListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDEFD69629F79DDE0026780D /* ContentListView.swift */; };
+@@ -38,10 +39,12 @@
+ /* Begin PBXFileReference section */
+ 		01C1722FC094F3BFCD7B643A /* AcceptanceT2Tests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AcceptanceT2Tests.swift; sourceTree = "<group>"; };
+ 		5DD384719EBE21379C7996A8 /* CategoryDisplayTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CategoryDisplayTests.swift; sourceTree = "<group>"; };
++		6A0AF5C1AC9C2B149C1E4410 /* ja */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/Localizable.strings; sourceTree = "<group>"; };
+ 		751C975E43200FD97BA8C2EA /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS14.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+ 		80084AA104CA0D6ACB516702 /* Secrets.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+ 		A11217B73C9E5373E2E84937 /* ServiceAnnouncementTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ServiceAnnouncementTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		A567850EB76EF25F725308E8 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
++		C11A37B02651180C2A28CAF6 /* en */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+ 		DDBAC42027390DE3E552C71D /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+ 		DDEFD69129F79DDE0026780D /* ServiceAnnouncement.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ServiceAnnouncement.app; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		DDEFD69429F79DDE0026780D /* ServiceAnnouncementApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAnnouncementApp.swift; sourceTree = "<group>"; };
+@@ -131,6 +134,7 @@
+ 				DDEFD69A29F79DDF0026780D /* ServiceAnnouncement.entitlements */,
+ 				DDEFD69B29F79DDF0026780D /* Preview Content */,
+ 				DDBAC42027390DE3E552C71D /* Info.plist */,
++				11514D913A736D15946816E4 /* Localizable.strings */,
+ 			);
+ 			path = ServiceAnnouncement;
+ 			sourceTree = "<group>";
+@@ -236,6 +240,7 @@
+ 			knownRegions = (
+ 				en,
+ 				Base,
++				ja,
+ 			);
+ 			mainGroup = DDEFD68829F79DDE0026780D;
+ 			productRefGroup = DDEFD69229F79DDE0026780D /* Products */;
+@@ -262,6 +267,7 @@
+ 			files = (
+ 				DDEFD69D29F79DDF0026780D /* Preview Assets.xcassets in Resources */,
+ 				DDEFD69929F79DDF0026780D /* Assets.xcassets in Resources */,
++				ADBE6439A037EF7C2E0EAEE6 /* Localizable.strings in Resources */,
+ 			);
+ 			runOnlyForDeploymentPostprocessing = 0;
+ 		};
+@@ -306,6 +312,18 @@
+ 		};
+ /* End PBXTargetDependency section */
+ 
++/* Begin PBXVariantGroup section */
++		11514D913A736D15946816E4 /* Localizable.strings */ = {
++			isa = PBXVariantGroup;
++			children = (
++				C11A37B02651180C2A28CAF6 /* en */,
++				6A0AF5C1AC9C2B149C1E4410 /* ja */,
++			);
++			name = Localizable.strings;
++			sourceTree = "<group>";
++		};
++/* End PBXVariantGroup section */
++
+ /* Begin XCBuildConfiguration section */
+ 		215BB55A936E2343C99BD614 /* Debug */ = {
+ 			isa = XCBuildConfiguration;
+diff --git a/ServiceAnnouncement/CategoryFilterView.swift b/ServiceAnnouncement/CategoryFilterView.swift
+index 7c665cf..78347a1 100644
+--- a/ServiceAnnouncement/CategoryFilterView.swift
++++ b/ServiceAnnouncement/CategoryFilterView.swift
+@@ -6,6 +6,7 @@ struct CategoryFilterView: View {
+     let onCommit: ([Category]) -> Void
+ 
+     @Environment(\.dismiss) var dismissAction
++    @Environment(\.locale) private var locale
+ 
+     var body: some View {
+         NavigationStack {
+@@ -23,13 +24,13 @@ struct CategoryFilterView: View {
+                             HStack {
+                                 Image(systemName: "checkmark.circle.fill")
+                                     .foregroundColor(.blue)
+-                                Text(category.nameJa)
++                                Text(category.localizedName(preferringEnglish: locale.prefersEnglish))
+                             }
+                         } else {
+                             HStack {
+                                 Image(systemName: "circle")
+                                     .foregroundColor(.blue)
+-                                Text(category.nameJa)
++                                Text(category.localizedName(preferringEnglish: locale.prefersEnglish))
+                             }
+                         }
+                     }
+diff --git a/ServiceAnnouncement/ContentDetailView.swift b/ServiceAnnouncement/ContentDetailView.swift
+index d229eef..c6e5577 100644
+--- a/ServiceAnnouncement/ContentDetailView.swift
++++ b/ServiceAnnouncement/ContentDetailView.swift
+@@ -2,16 +2,17 @@ import SwiftUI
+ 
+ struct ContentDetailView: View {
+     let content: Announcement
++    @Environment(\.locale) private var locale
+     var body: some View {
+         ScrollView {
+-            Text(content.titleJa)
++            Text(content.localizedTitle(preferringEnglish: locale.prefersEnglish))
+                 .font(.title3)
+                 .bold()
+                 .frame(maxWidth: .infinity, alignment: .leading)
+                 .lineLimit(3)
+                 .padding()
+             
+-            Text(content.category.nameJa)
++            Text(content.category.localizedName(preferringEnglish: locale.prefersEnglish))
+                 .font(.caption)
+                 .bold()
+                 .padding(6)
+@@ -22,7 +23,7 @@ struct ContentDetailView: View {
+                 .frame(maxWidth: .infinity, alignment: .leading)
+                 .padding(.leading)
+             
+-            Text(content.descriptionJa)
++            Text(content.localizedDescription(preferringEnglish: locale.prefersEnglish))
+                 .font(.body)
+                 .padding()
+         }
+diff --git a/ServiceAnnouncement/ContentListView.swift b/ServiceAnnouncement/ContentListView.swift
+index 12d5b9c..bc756be 100644
+--- a/ServiceAnnouncement/ContentListView.swift
++++ b/ServiceAnnouncement/ContentListView.swift
+@@ -2,6 +2,7 @@ import SwiftUI
+ 
+ struct ContentListView: View {
+     @EnvironmentObject var model: Model
++    @Environment(\.locale) private var locale
+     
+     enum Presentation: Identifiable {
+         var id: Self { self }
+@@ -22,7 +23,7 @@ struct ContentListView: View {
+                             HStack {
+                                 VStack(alignment: .leading) {
+                                     HStack {
+-                                        Text(content.category.nameJa)
++                                        Text(content.category.localizedName(preferringEnglish: locale.prefersEnglish))
+                                             .font(.caption)
+                                             .bold()
+                                             .padding(6)
+@@ -36,7 +37,7 @@ struct ContentListView: View {
+                                             .font(.caption)
+                                             .bold()
+                                     }
+-                                    Text(content.titleJa)
++                                    Text(content.localizedTitle(preferringEnglish: locale.prefersEnglish))
+                                         .lineLimit(1)
+                                 }
+                             }
+diff --git a/ServiceAnnouncement/Entity/Category.swift b/ServiceAnnouncement/Entity/Category.swift
+index 790b4d8..7d97d0b 100644
+--- a/ServiceAnnouncement/Entity/Category.swift
++++ b/ServiceAnnouncement/Entity/Category.swift
+@@ -21,6 +21,12 @@ struct Category: Codable {
+ 
+ extension Category: Identifiable, Equatable, Hashable { }
+ 
++extension Category {
++    func localizedName(preferringEnglish: Bool) -> String {
++        localized(ja: nameJa, en: nameEn, preferringEnglish: preferringEnglish)
++    }
++}
++
+ struct RGB: Equatable {
+     var red: Double
+     var green: Double
+diff --git a/ServiceAnnouncement/Entity/News.swift b/ServiceAnnouncement/Entity/News.swift
+index c181beb..6706121 100644
+--- a/ServiceAnnouncement/Entity/News.swift
++++ b/ServiceAnnouncement/Entity/News.swift
+@@ -3,9 +3,43 @@ import Foundation
+ struct Announcement: Codable {
+     let id: String
+     let titleJa: String
++    let titleEn: String?
+     let descriptionJa: String
++    let descriptionEn: String?
+     let updatedAt: Date
+     let category: Category
++
++    init(id: String, titleJa: String, titleEn: String? = nil, descriptionJa: String, descriptionEn: String? = nil,
++         updatedAt: Date, category: Category) {
++        self.id = id
++        self.titleJa = titleJa
++        self.titleEn = titleEn
++        self.descriptionJa = descriptionJa
++        self.descriptionEn = descriptionEn
++        self.updatedAt = updatedAt
++        self.category = category
++    }
+ }
+ 
+ extension Announcement: Identifiable, Equatable, Hashable { }
++
++extension Announcement {
++    func localizedTitle(preferringEnglish: Bool) -> String {
++        localized(ja: titleJa, en: titleEn, preferringEnglish: preferringEnglish)
++    }
++
++    func localizedDescription(preferringEnglish: Bool) -> String {
++        localized(ja: descriptionJa, en: descriptionEn, preferringEnglish: preferringEnglish)
++    }
++}
++
++/// English when preferred and non-empty; otherwise Japanese (English fields are optional in microCMS).
++func localized(ja: String, en: String?, preferringEnglish: Bool) -> String {
++    guard preferringEnglish, let en, !en.isEmpty else { return ja }
++    return en
++}
++
++extension Locale {
++    /// Drives content language. On iOS this is the app's resolved localization, so it matches the UI strings.
++    var prefersEnglish: Bool { language.languageCode == .english }
++}
+diff --git a/ServiceAnnouncement/en.lproj/Localizable.strings b/ServiceAnnouncement/en.lproj/Localizable.strings
+new file mode 100644
+index 0000000..8203f75
+--- /dev/null
++++ b/ServiceAnnouncement/en.lproj/Localizable.strings
+@@ -0,0 +1,4 @@
++"キャンセル" = "Cancel";
++"完了" = "Done";
++"フィルター" = "Filter";
++"microCMS for お知らせ" = "microCMS Announcements";
+diff --git a/ServiceAnnouncement/ja.lproj/Localizable.strings b/ServiceAnnouncement/ja.lproj/Localizable.strings
+new file mode 100644
+index 0000000..133c9bf
+--- /dev/null
++++ b/ServiceAnnouncement/ja.lproj/Localizable.strings
+@@ -0,0 +1,4 @@
++"キャンセル" = "キャンセル";
++"完了" = "完了";
++"フィルター" = "フィルター";
++"microCMS for お知らせ" = "microCMS for お知らせ";
+diff --git a/ServiceAnnouncementTests/DecodingTests.swift b/ServiceAnnouncementTests/DecodingTests.swift
+index d796e33..27b1eb7 100644
+--- a/ServiceAnnouncementTests/DecodingTests.swift
++++ b/ServiceAnnouncementTests/DecodingTests.swift
+@@ -64,4 +64,41 @@ final class DecodingTests: XCTestCase {
+         let dates = try microCMSJSONDecoder.decode([Date].self, from: Data(#"["2026-11-15T04:07:41.95Z","2026-11-15T04:07:41Z"]"#.utf8))
+         XCTAssertEqual(dates[0].timeIntervalSince(dates[1]), 0.95, accuracy: 0.001)
+     }
++
++    func testDecodesOptionalEnglishFields() throws {
++        let json = Data(#"""
++        [{ "id": "1", "updatedAt": "2026-11-15T04:07:41.95Z", "titleJa": "題", "titleEn": "Title", "descriptionJa": "本文",
++           "category": { "id": "c", "nameJa": "名前" } },
++         { "id": "2", "updatedAt": "2026-11-15T04:07:41.95Z", "titleJa": "題", "descriptionJa": "本文", "descriptionEn": "",
++           "category": { "id": "c", "nameJa": "名前" } }]
++        """#.utf8)
++        let items = try microCMSJSONDecoder.decode([Announcement].self, from: json)
++        XCTAssertEqual(items[0].titleEn, "Title")
++        XCTAssertNil(items[0].descriptionEn)
++        XCTAssertNil(items[1].titleEn)
++        XCTAssertEqual(items[1].descriptionEn, "")
++    }
++
++    func testLocalizedTextFallsBackToJapanese() {
++        let category = ServiceAnnouncement.Category(id: "c", nameJa: "名前", nameEn: "Name")
++        let a = Announcement(id: "1", titleJa: "題", titleEn: "Title", descriptionJa: "本文", descriptionEn: "",
++                             updatedAt: Date(), category: category)
++        XCTAssertEqual(a.localizedTitle(preferringEnglish: true), "Title")
++        XCTAssertEqual(a.localizedTitle(preferringEnglish: false), "題")
++        XCTAssertEqual(a.localizedDescription(preferringEnglish: true), "本文") // empty English
++        XCTAssertEqual(category.localizedName(preferringEnglish: true), "Name")
++        XCTAssertEqual(category.localizedName(preferringEnglish: false), "名前")
++        XCTAssertEqual(ServiceAnnouncement.Category(id: "c", nameJa: "名前").localizedName(preferringEnglish: true), "名前") // nil English
++        XCTAssertTrue(Locale(identifier: "en_JP").prefersEnglish)
++        XCTAssertFalse(Locale(identifier: "ja_JP").prefersEnglish)
++    }
++
++    func testUIStringsExistInBothLanguages() throws {
++        let bundle = Bundle(for: Model.self)
++        for lang in ["en", "ja"] {
++            let path = try XCTUnwrap(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: lang))
++            let table = try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
++            XCTAssertEqual(Set(table.keys), ["キャンセル", "完了", "フィルター", "microCMS for お知らせ"], lang)
++        }
++    }
+ }

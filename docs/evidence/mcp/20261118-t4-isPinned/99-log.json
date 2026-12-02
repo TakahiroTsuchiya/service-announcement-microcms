@@ -1,0 +1,106 @@
+[
+  {
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "mcp-probe",
+        "version": "0.1"
+      }
+    },
+    "http_status": 200,
+    "ms": 478
+  },
+  {
+    "method": "notifications/initialized",
+    "params": null,
+    "http_status": 200,
+    "ms": 157
+  },
+  {
+    "method": "tools/list",
+    "params": null,
+    "http_status": 200,
+    "ms": 1429
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_api_list",
+      "arguments": {}
+    },
+    "http_status": 200,
+    "ms": 1123
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_api_info",
+      "arguments": {
+        "endpoint": "categories"
+      }
+    },
+    "http_status": 200,
+    "ms": 236
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list",
+      "arguments": {
+        "endpoint": "categories",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 438
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list_meta",
+      "arguments": {
+        "endpoint": "categories",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 235
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_api_info",
+      "arguments": {
+        "endpoint": "announcements"
+      }
+    },
+    "http_status": 200,
+    "ms": 220
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list",
+      "arguments": {
+        "endpoint": "announcements",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 302
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list_meta",
+      "arguments": {
+        "endpoint": "announcements",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 151
+  }
+]

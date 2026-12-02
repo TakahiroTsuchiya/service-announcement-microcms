@@ -1,0 +1,1198 @@
+{
+  "result": {
+    "tools": [
+      {
+        "name": "microcms_get_api_list",
+        "description": "Get the list of APIs for the microCMS service connected to this MCP server. Returns the name, endpoint, and type of each API. Requires the Management API permission to retrieve API information (list and details), separate from Content API GET permission. On Forbidden, check the connected service, API key and permission before retrying; switching between API discovery tools does not bypass this shared permission.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {}
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_api_info",
+        "description": "Get API schema information (field definitions and custom fields) for an endpoint. Use referencedApiEndpoint with this tool to inspect related APIs. Requires the Management API permission to retrieve API information (list and details), separate from Content API GET permission. On Forbidden, check the connected service, API key and permission before retrying; switching between API discovery tools does not bypass this shared permission.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "API endpoint (e.g. \"blogs\")",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_list_meta",
+        "description": "Get a list of contents with management metadata (status, createdBy, updatedBy, reservationTime, closedAt, customStatus, etc.) that is not available from the Content API. Use ONLY when metadata is needed. For regular content retrieval, use microcms_get_list instead.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "limit": {
+              "type": "integer",
+              "description": "(1-100) Number of contents to retrieve. Defaults to 10.",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "description": "(min 0) Offset for pagination",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "endpoint"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_content_meta",
+        "description": "Get a single content item with management metadata (status, createdBy, updatedBy, reservationTime, closedAt, customStatus, etc.) that is not available from the Content API. Use ONLY when metadata is needed. For regular content retrieval, use microcms_get_content instead.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to retrieve",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_media",
+        "description": "Get media files from microCMS Management API, including URLs and image dimensions. limit and imageOnly apply only to the first request and are ignored with token. NotFound can occur when no media match or pagination is exhausted; check whether this is an initial or continuation request and the results already retrieved before treating it as completion. If a token is invalid or expired, restart without token using the intended filters; BadRequest alone does not identify a token error.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "(1-100) Number of media to retrieve (1-100, default 10). Used on the first request. Ignored when token is set.",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "imageOnly": {
+              "type": "boolean",
+              "description": "Set to true to retrieve only image files. Used on the first request. Ignored when token is set."
+            },
+            "fileName": {
+              "type": "string",
+              "description": "Filter media by partial filename match."
+            },
+            "alt": {
+              "type": "string",
+              "description": "(max 300 chars) Filter media by partial alt text match (max 300 characters).",
+              "maxLength": 300
+            },
+            "tags": {
+              "type": "string",
+              "description": "Filter media by tag names. Comma-separated (e.g. \"tag1,tag2\"). Up to 10 tags."
+            },
+            "token": {
+              "type": "string",
+              "description": "Latest continuation token returned by the preceding response. Short-lived; omit to start a new search."
+            }
+          },
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_members",
+        "description": "Get a list of members from microCMS Management API. Returns member information including ID, name, email, and MFA status. Use this to find member IDs, then use microcms_get_member for a specific member. Paginate with token.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "limit": {
+              "type": "integer",
+              "description": "(1-100) Number of members to retrieve. Defaults to 10.",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "token": {
+              "type": "string",
+              "description": "Continuation token for pagination from the previous response."
+            }
+          },
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_member",
+        "description": "Get a specific member from microCMS Management API. Returns member information including ID, name, email, and MFA status.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "memberId": {
+              "type": "string",
+              "description": "Member ID (UUID)",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "memberId"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_list",
+        "description": "Get contents from a list-type microCMS API. Supports pagination, filtering, sorting, search, and reference expansion.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "draftKey": {
+              "type": "string",
+              "description": "Draft key for preview"
+            },
+            "limit": {
+              "type": "integer",
+              "description": "(1-100) Number of contents to retrieve",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "offset": {
+              "type": "integer",
+              "description": "(min 0) Offset for pagination",
+              "minimum": 0
+            },
+            "orders": {
+              "type": "string",
+              "description": "Sort order (e.g. \"-publishedAt\")"
+            },
+            "q": {
+              "type": "string",
+              "description": "Full-text search query"
+            },
+            "fields": {
+              "type": "string",
+              "description": "Comma-separated list of fields to retrieve"
+            },
+            "ids": {
+              "type": "string",
+              "description": "Comma-separated list of content IDs"
+            },
+            "filters": {
+              "type": "string",
+              "description": "Filter conditions"
+            },
+            "depth": {
+              "type": "integer",
+              "description": "(0-3) Depth of reference expansion",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "endpoint"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_get_content",
+        "description": "Get a single content item by ID from a microCMS API. Supports draft preview, field selection, and reference expansion.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to retrieve",
+              "minLength": 1
+            },
+            "draftKey": {
+              "type": "string",
+              "description": "Draft key for preview"
+            },
+            "fields": {
+              "type": "string",
+              "description": "Comma-separated list of fields to retrieve"
+            },
+            "depth": {
+              "type": "integer",
+              "description": "(0-3) Depth of reference expansion",
+              "minimum": 0,
+              "maximum": 3
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "readOnlyHint": true
+        }
+      },
+      {
+        "name": "microcms_create_content_published",
+        "description": "Create and publish a content item via microCMS Content API. For list-type APIs only. With contentId, creates a new item via PUT /{endpoint}/{contentId} (requires PUT permission). Existing IDs return 400; use a PATCH update tool to update. Without contentId, creates via POST.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "content": {
+              "type": "object",
+              "description": "Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Optional content ID. When set, creates a new content via PUT /{endpoint}/{contentId} (requires PUT permission). If the ID already exists, the API returns 400; use a PATCH update tool to update. When omitted, creates via POST /{endpoint}.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_create_content_draft",
+        "description": "Create a draft content item via microCMS Content API (status=draft). For list-type APIs only. With contentId, creates a new item via PUT /{endpoint}/{contentId} (requires PUT permission). Existing IDs return 400; use a PATCH update tool to update. Without contentId, creates via POST.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "content": {
+              "type": "object",
+              "description": "Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Optional content ID. When set, creates a new content via PUT /{endpoint}/{contentId} (requires PUT permission). If the ID already exists, the API returns 400; use a PATCH update tool to update. When omitted, creates via POST /{endpoint}.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "content"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "destructiveHint": false
+        }
+      },
+      {
+        "name": "microcms_create_contents_bulk_published",
+        "description": "Create multiple contents via microCMS Content API sequentially (max 20). For list-type APIs only. Continues after per-item failures without rolling back successes. Inspect successCount, failureCount and each results entry before deciding whether to retry; do not resubmit successful items as part of retrying this batch. A failed result does not always mean nothing was created: for timeouts or uncertain responses, verify whether the item exists before retrying. With contentId, creates a new item via PUT (requires PUT permission). Existing IDs return 400; use a PATCH update tool to update. Without contentId, creates via POST. Creates and publishes each item.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contents": {
+              "type": "array",
+              "description": "(1-20 items) Contents to create sequentially. Continues on partial failure.",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "object",
+                    "description": "Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+                  },
+                  "contentId": {
+                    "type": "string",
+                    "description": "Optional content ID. When set, creates a new content via PUT /{endpoint}/{contentId} (requires PUT permission). If the ID already exists, the API returns 400; use a PATCH update tool to update. When omitted, creates via POST /{endpoint}.",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "endpoint",
+            "contents"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_create_contents_bulk_draft",
+        "description": "Create multiple contents via microCMS Content API sequentially (max 20). For list-type APIs only. Continues after per-item failures without rolling back successes. Inspect successCount, failureCount and each results entry before deciding whether to retry; do not resubmit successful items as part of retrying this batch. A failed result does not always mean nothing was created: for timeouts or uncertain responses, verify whether the item exists before retrying. With contentId, creates a new item via PUT (requires PUT permission). Existing IDs return 400; use a PATCH update tool to update. Without contentId, creates via POST. Creates each item as draft (status=draft).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contents": {
+              "type": "array",
+              "description": "(1-20 items) Contents to create sequentially. Continues on partial failure.",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "content": {
+                    "type": "object",
+                    "description": "Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+                  },
+                  "contentId": {
+                    "type": "string",
+                    "description": "Optional content ID. When set, creates a new content via PUT /{endpoint}/{contentId} (requires PUT permission). If the ID already exists, the API returns 400; use a PATCH update tool to update. When omitted, creates via POST /{endpoint}.",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "content"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "endpoint",
+            "contents"
+          ],
+          "additionalProperties": false
+        },
+        "annotations": {
+          "destructiveHint": false
+        }
+      },
+      {
+        "name": "microcms_update_content",
+        "description": "Update content via the microCMS Content API using PATCH without status=draft. The updated version depends on the content's current publication state. This tool does not publish content or change its publication status. For changes that must not affect the currently published version, use microcms_update_content_draft_only instead. Separate from draft-only update so MCP clients can allow/deny independently.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to update",
+              "minLength": 1
+            },
+            "content": {
+              "type": "object",
+              "description": "Partial update. Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_update_content_draft_only",
+        "description": "Update only the draft version using PATCH with status=draft. If the content is currently published, the published version remains unchanged. This tool never publishes content. Prefer this tool when the user has not explicitly requested an immediate update to published content. Separate from the regular update tool so MCP clients can allow/deny independently.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to update",
+              "minLength": 1
+            },
+            "content": {
+              "type": "object",
+              "description": "Partial update. Use the field IDs and types from microcms_get_api_info for this API. For setting values, not clearing them: media/file use valid media URL strings; mediaList uses an array of image URL strings; relation uses a referenced content ID string; relationList uses an array of ID strings; select uses an array of option strings. A non-empty custom object needs its custom definition’s fieldId and nested values; repeater uses an array of such objects. Use write values, not expanded read-response objects. System publishedAt is publication-date metadata, not a publish or schedule command. It is unavailable for draft creation or updates while the content is draft-only. An API-defined field named publishedAt follows its own schema. Use microcms_update_content_reservation for scheduling."
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_delete_content",
+        "description": "Permanently delete an existing content item via microCMS Content API (DELETE). This is a destructive and irreversible operation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to delete",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_patch_content_status",
+        "description": "Change content publication status via microCMS Management API (PATCH .../status). Supports PUBLISH and DRAFT only — not a Content API field update (use microcms_update_content_* for body edits). Supported transitions are limited (e.g. CLOSED is not supported).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to change status",
+              "minLength": 1
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "PUBLISH",
+                "DRAFT"
+              ],
+              "description": "Target publication status: \"PUBLISH\" (published) or \"DRAFT\" (draft). Only transitions between these two are supported."
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_patch_content_created_by",
+        "description": "Change the content creator (createdBy) via microCMS Management API (PATCH .../createdBy). createdBy must be a member ID, not an email. Use microcms_get_members / microcms_get_member to resolve member IDs.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to change creator",
+              "minLength": 1
+            },
+            "createdBy": {
+              "type": "string",
+              "description": "Member ID to set as the content creator (not an email). Resolve via microcms_get_members / microcms_get_member.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId",
+            "createdBy"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_update_content_reservation",
+        "description": "Set or clear content publish/unpublish schedule via microCMS Management API (PUT .../reservation, full replace). Omit both publishTime and stopTime to clear reservations. Not a Content API field update. Confirm current reservation via microcms_get_content_meta.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "endpoint": {
+              "type": "string",
+              "description": "Content type name (e.g. \"blogs\")",
+              "minLength": 1
+            },
+            "contentId": {
+              "type": "string",
+              "description": "Content ID to update reservation for",
+              "minLength": 1
+            },
+            "publishTime": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Publish reservation time (ISO 8601). Omit both publishTime and stopTime to clear reservations.",
+              "minLength": 1
+            },
+            "stopTime": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Unpublish reservation time (ISO 8601). Omit both publishTime and stopTime to clear reservations.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "endpoint",
+            "contentId"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_delete_media",
+        "description": "Permanently delete a media file via microCMS Management API (DELETE /api/v2/media?url=...). This is a destructive and irreversible operation. Media referenced by content cannot be deleted.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "URL of the media to delete (e.g. \"https://images.microcms-assets.io/assets/.../file.jpg\"). Custom domain URLs are also supported.",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_upload_media",
+        "description": "Upload a media file to microCMS via the Management API. Send the file as base64 (fileData) with fileName and mimeType. Files up to 3MB are recommended because larger files may fail when sent through AI clients. For larger files, upload from the microCMS admin or call the Management API directly.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "fileData": {
+              "type": "string",
+              "description": "Base64 encoded file data",
+              "minLength": 1
+            },
+            "fileName": {
+              "type": "string",
+              "description": "File name with extension (e.g. \"image.jpg\")",
+              "minLength": 1
+            },
+            "mimeType": {
+              "type": "string",
+              "description": "MIME type of the file (e.g. \"image/jpeg\")",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "fileData",
+            "fileName",
+            "mimeType"
+          ],
+          "additionalProperties": false
+        }
+      },
+      {
+        "name": "microcms_create_api",
+        "description": "Create a new API (content model) in the microCMS service connected to this MCP server. Requires an API key with the API creation permission.\n\nUse microcms_get_api_list to check existing endpoints beforehand, and microcms_get_api_info to inspect the schema of an API to reference from a relation field.\n\nEvery field in apiFields takes fieldId, name, kind, required and description. All other properties are kind-specific, and specifying a property that does not belong to the kind makes the whole request fail with 400. Per kind:\n- text: isUnique, textSizeLimitValidation, patternMatchValidation, initialValue (string)\n- textArea: textSizeLimitValidation, patternMatchValidation, initialValue (string)\n- richEditor: richEditorOptions, richEditorMultiParagraph, richEditorImageSize\n- richEditorV2: richEditorV2Options, richEditorV2ColorList, richEditorV2HideColorPicker, richEditorV2FontSizeList, customClassList\n- media: imageSizeValidation, initialValue (public media URL)\n- mediaList: imageSizeValidation, mediaListLayout, initialValue (array of public media URLs)\n- file: initialValue (public media URL). Requires the Team plan or higher.\n- date: dateFormat, initialValue (string)\n- number: numberSizeLimitValidation, initialValue (number)\n- boolean: initialValue (boolean)\n- select: selectItems (required), multipleSelect, initialValue (array of selectItems ids)\n- relation: referencedApiEndpoint (required), listViewFieldId\n- relationList: referencedApiEndpoint (required), listViewFieldId, relationListCountLimitValidation\n- iframe: iframeUrl (required)\n- custom: customFieldId (required), listViewFieldId\n- repeater: customFieldIds (required), repeaterCountLimitValidation\n\nIf the service has reached the API count limit of its plan, the Management API returns 402 instead of creating the API. Retry with allowAdditionalCharge set to true only after the user has explicitly agreed to the additional charge.\n\nValue constraints (some MCP clients drop JSON Schema keywords, so they are repeated here):\n- name: 1-300 chars. endpoint: 3-32 chars, /^[a-z0-9-_]*$/, unique within the service.\n- apiFields[].fieldId: 2-20 chars, /^[a-zA-Z0-9-_]*$/. Reserved words (id, createdAt, updatedAt, publishedAt, revisedAt, fieldId) are rejected regardless of case.\n- apiFields[].name: 1-100 chars. customFields[].name: 1-300 chars, and customFields[].fieldId follows the same rule as apiFields[].fieldId.\n- description (of a field): omit the key or pass null to leave it unset; an empty string is rejected.\n- isUnique: text only; textArea and every other kind are rejected with 400. Up to 5 unique fields per API, and only for fields directly under apiFields (true is rejected inside customFields).\n- richEditorV2HideColorPicker: true requires at least one entry in richEditorV2ColorList.\n- patternMatchValidation.regexp.flags: omit the key or pass null to leave it unset; an empty string is rejected.\n- mediaListLayout: HORIZONTAL_SCROLL (default), GRID_2, GRID_3 or GRID_4.\n- listViewFieldId: omit the key or pass \"DEFAULT\" to leave it unset; empty string and null are rejected.\n- id of selectItems / richEditorV2ColorList / richEditorV2FontSizeList / customClassList: exactly 10 chars, /^[a-zA-Z0-9_-]{10}$/. Pass an id from a GET response as-is, or omit the key to have it generated.\n- richEditorV2ColorList[].value: only \"rgb(R, G, B)\" or \"rgba(R, G, B, A)\" (R/G/B are 0-255, A is 0-1), with a single space after each comma.\n- richEditorV2FontSizeList[].value: a percentage of the base font size, as a bare integer string with no unit: \"100\" is the base size, \"80\" is 80% of it, \"150\" is 1.5x. The editor appends % on its own, so \"80%\", \"14px\", \"1rem\" and decimals are rejected.\n- richEditorOptions / richEditorV2Options: at least 1 option, no duplicates. undo / redo / clean cannot be given to richEditorV2Options because they are always enabled.\n- customFields: up to 99, and fieldOrderByColumn must be a two-dimensional array containing every fieldId in fields. The admin console renders up to 2 columns.\n- initialValue type depends on kind: string for text / textArea / date, number for number, boolean for boolean, an array of selectItems ids for select, a public media URL for media / file, and an array of public media URLs for mediaList.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "(1-300 chars) API name shown in the admin console (e.g. \"ブログ\").",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "endpoint": {
+              "type": "string",
+              "description": "(3-32 chars, /^[a-z0-9-_]*$/) API endpoint used in the Content API URL (e.g. \"blogs\"). Must be unique within the service.",
+              "minLength": 3,
+              "maxLength": 32,
+              "pattern": "^[a-z0-9-_]*$"
+            },
+            "type": {
+              "type": "string",
+              "description": "API format. Use \"list\" for content that has multiple items (blog posts, news), and \"object\" for single-record content (site settings, a single page).",
+              "enum": [
+                "list",
+                "object"
+              ]
+            },
+            "apiFields": {
+              "type": "array",
+              "description": "(min 1 items) Field definitions of the API. At least one is required.",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/ApiFieldInput"
+              }
+            },
+            "customFields": {
+              "type": "array",
+              "description": "(max 99 items) Custom field definitions referenced by fields whose kind is custom or repeater.",
+              "maxItems": 99,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "fieldId": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 20,
+                    "pattern": "^[a-zA-Z0-9\\-_]*$",
+                    "description": "(2-20 chars, /^[a-zA-Z0-9\\-_]*$/)"
+                  },
+                  "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 300,
+                    "description": "(1-300 chars)"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "description": "(min 1 items) Fields inside the custom field. kind \"custom\" is not allowed here, while \"repeater\" is.",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/ApiFieldInput"
+                    }
+                  },
+                  "fieldOrderByColumn": {
+                    "type": "array",
+                    "description": "Layout of the fields as a two-dimensional array containing every fieldId in fields. Up to 2 columns are rendered by the admin console.",
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "fieldId",
+                  "name",
+                  "fields",
+                  "fieldOrderByColumn"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "allowAdditionalCharge": {
+              "type": "boolean",
+              "description": "Whether to allow additional charges when the API count exceeds the plan limit. Defaults to false. Set true only after the user has explicitly agreed to the additional charge; when omitted the Management API returns 402 instead of creating a billable API.",
+              "default": false
+            }
+          },
+          "required": [
+            "name",
+            "endpoint",
+            "type",
+            "apiFields"
+          ],
+          "additionalProperties": false,
+          "$defs": {
+            "ApiFieldInput": {
+              "type": "object",
+              "description": "A field definition. fieldId / name / kind / required / description apply to every kind. All other properties are kind-specific: the Management API rejects the whole request with 400 if a property does not belong to the kind, so specify only the ones listed for that kind in the tool description.",
+              "properties": {
+                "fieldId": {
+                  "type": "string",
+                  "description": "(2-20 chars, /^[a-zA-Z0-9\\-_]*$/) Field ID used as the JSON key in the Content API. Reserved words (id, createdAt, updatedAt, publishedAt, revisedAt, fieldId) are rejected regardless of case.",
+                  "minLength": 2,
+                  "maxLength": 20,
+                  "pattern": "^[a-zA-Z0-9\\-_]*$"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "(1-100 chars) Display name shown in the microCMS admin console.",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "kind": {
+                  "type": "string",
+                  "description": "Field type. Each kind accepts a different set of optional properties; see the per-kind list in the tool description. A property that does not belong to the kind is rejected with 400.",
+                  "enum": [
+                    "text",
+                    "textArea",
+                    "richEditor",
+                    "richEditorV2",
+                    "media",
+                    "mediaList",
+                    "file",
+                    "date",
+                    "number",
+                    "boolean",
+                    "select",
+                    "relation",
+                    "relationList",
+                    "iframe",
+                    "custom",
+                    "repeater"
+                  ]
+                },
+                "required": {
+                  "type": "boolean",
+                  "description": "Whether the field is required. Defaults to false.",
+                  "default": false
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Field description shown in the admin console. Omit the key or pass null to leave it unset (empty string is not allowed).",
+                  "minLength": 1
+                },
+                "initialValue": {
+                  "description": "[text, textArea, date, number, boolean, select, media, mediaList, file] Initial value. Not accepted for richEditor / richEditorV2 / iframe / relation / relationList / custom / repeater (rejected with 400). The type depends on kind: string for text / textArea / date, number for number, boolean for boolean, an array of selectItems ids for select, a public media URL string for media / file, and an array of public media URL strings for mediaList. Omit the key to leave it unset."
+                },
+                "isUnique": {
+                  "type": "boolean",
+                  "description": "[text] Unique constraint (up to 5 fields per API). Rejected with 400 for any other kind including textArea. Allowed only for fields directly under apiFields; true is rejected for fields inside customFields."
+                },
+                "textSizeLimitValidation": {
+                  "type": "object",
+                  "description": "[text, textArea] Character count limit.",
+                  "properties": {
+                    "textSize": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "integer"
+                        },
+                        "max": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "textSize"
+                  ],
+                  "additionalProperties": false
+                },
+                "patternMatchValidation": {
+                  "type": "object",
+                  "description": "[text, textArea] Regular expression constraint.",
+                  "properties": {
+                    "regexp": {
+                      "type": "object",
+                      "properties": {
+                        "pattern": {
+                          "type": "string"
+                        },
+                        "flags": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "Omit the key or pass null to leave it unset (empty string is not allowed).",
+                          "minLength": 1
+                        }
+                      },
+                      "required": [
+                        "pattern"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "regexp"
+                  ],
+                  "additionalProperties": false
+                },
+                "numberSizeLimitValidation": {
+                  "type": "object",
+                  "description": "[number] Value range.",
+                  "properties": {
+                    "numberSize": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "number"
+                        },
+                        "max": {
+                          "type": "number"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "numberSize"
+                  ],
+                  "additionalProperties": false
+                },
+                "dateFormat": {
+                  "type": "boolean",
+                  "description": "[date] true stores the date only (without time)."
+                },
+                "multipleSelect": {
+                  "type": "boolean",
+                  "description": "[select] Whether multiple items can be selected."
+                },
+                "selectItems": {
+                  "type": "array",
+                  "description": "[select] Selectable items. Required for select.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "(/^[a-zA-Z0-9_\\-]{10}$/) Optional. Pass an id from a GET response as-is, or omit the key to have it generated. Empty string and null are not allowed.",
+                        "pattern": "^[a-zA-Z0-9_\\-]{10}$"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "imageSizeValidation": {
+                  "type": "object",
+                  "description": "[media, mediaList] Image dimension constraint.",
+                  "properties": {
+                    "imageSize": {
+                      "type": "object",
+                      "properties": {
+                        "width": {
+                          "type": "integer"
+                        },
+                        "height": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "imageSize"
+                  ],
+                  "additionalProperties": false
+                },
+                "mediaListLayout": {
+                  "type": "string",
+                  "description": "[mediaList] Admin console layout. Defaults to HORIZONTAL_SCROLL.",
+                  "enum": [
+                    "HORIZONTAL_SCROLL",
+                    "GRID_2",
+                    "GRID_3",
+                    "GRID_4"
+                  ]
+                },
+                "richEditorOptions": {
+                  "type": "array",
+                  "description": "(min 1 items, no duplicates) [richEditor] Formatting options. An empty array is not allowed, and duplicates are rejected.",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "headerOne",
+                      "headerTwo",
+                      "headerThree",
+                      "headerFour",
+                      "headerFive",
+                      "paragraph",
+                      "sizeSmall",
+                      "sizeNormal",
+                      "sizeLarge",
+                      "sizeHuge",
+                      "bold",
+                      "italic",
+                      "underline",
+                      "strike",
+                      "code",
+                      "background",
+                      "color",
+                      "align",
+                      "blockquote",
+                      "codeBlock",
+                      "listOrdered",
+                      "listBullet",
+                      "indentRemove",
+                      "indentAdd",
+                      "scriptSub",
+                      "scriptSuper",
+                      "link",
+                      "image",
+                      "oembedly",
+                      "clean"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "richEditorMultiParagraph": {
+                  "type": "boolean",
+                  "description": "[richEditor] Whether multiple paragraphs are allowed."
+                },
+                "richEditorImageSize": {
+                  "type": "boolean",
+                  "description": "[richEditor] Whether to show the image size setting in the editor."
+                },
+                "richEditorV2Options": {
+                  "type": "array",
+                  "description": "(min 1 items, no duplicates) [richEditorV2] Formatting options. All options are enabled when omitted. An empty array is not allowed, duplicates are rejected, and undo / redo / clean cannot be specified because they are always enabled.",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "headerOne",
+                      "headerTwo",
+                      "headerThree",
+                      "headerFour",
+                      "headerFive",
+                      "paragraph",
+                      "bold",
+                      "italic",
+                      "underline",
+                      "strike",
+                      "code",
+                      "blockquote",
+                      "codeBlock",
+                      "listBullet",
+                      "listOrdered",
+                      "link",
+                      "image",
+                      "file",
+                      "table",
+                      "horizontalRule",
+                      "textAlign",
+                      "customClass",
+                      "oembedly",
+                      "color",
+                      "size"
+                    ]
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "richEditorV2ColorList": {
+                  "type": "array",
+                  "description": "[richEditorV2] Color presets.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "(/^[a-zA-Z0-9_\\-]{10}$/) Optional. Pass an id from a GET response as-is, or omit the key to have it generated. Empty string and null are not allowed.",
+                        "pattern": "^[a-zA-Z0-9_\\-]{10}$"
+                      },
+                      "value": {
+                        "type": "string",
+                        "description": "Only rgb(R, G, B) or rgba(R, G, B, A) is accepted (R/G/B are integers 0-255, A is a decimal 0-1). A single space is required after each comma.",
+                        "pattern": "^(?:rgb\\((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]), (?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]), (?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\)|rgba\\((?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]), (?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]), (?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9]), (?:0|1|0\\.[0-9]+)\\))$"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "richEditorV2HideColorPicker": {
+                  "type": "boolean",
+                  "description": "[richEditorV2] Whether to hide the color picker. Setting true requires at least one color in richEditorV2ColorList."
+                },
+                "richEditorV2FontSizeList": {
+                  "type": "array",
+                  "description": "[richEditorV2] Font size presets. Each value is a percentage of the base font size, written without the % sign.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "(/^[a-zA-Z0-9_\\-]{10}$/) Optional. Pass an id from a GET response as-is, or omit the key to have it generated. Empty string and null are not allowed.",
+                        "pattern": "^[a-zA-Z0-9_\\-]{10}$"
+                      },
+                      "name": {
+                        "type": "string",
+                        "description": "Label shown in the editor, for example \"Small\"."
+                      },
+                      "value": {
+                        "type": "string",
+                        "description": "(/^([1-9][0-9]{0,2}|1000)$/) Font size as a percentage of the base font size, written as a bare integer string between 1 and 1000 with no unit. \"100\" is the base size, \"80\" is 80% of it and \"150\" is 1.5x. The editor appends % on its own, so units (\"80%\", \"14px\", \"1rem\") and decimals are rejected.",
+                        "pattern": "^([1-9][0-9]{0,2}|1000)$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "customClassList": {
+                  "type": "array",
+                  "description": "[richEditorV2] Custom class presets.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "(/^[a-zA-Z0-9_\\-]{10}$/) Optional. Pass an id from a GET response as-is, or omit the key to have it generated. Empty string and null are not allowed.",
+                        "pattern": "^[a-zA-Z0-9_\\-]{10}$"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "value": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "iframeUrl": {
+                  "type": "string",
+                  "description": "[iframe] Extension URL. Required for iframe."
+                },
+                "referencedApiEndpoint": {
+                  "type": "string",
+                  "description": "[relation, relationList] Endpoint of the referenced API. Required for these kinds. The API must already exist in the same service; use microcms_get_api_list to check."
+                },
+                "listViewFieldId": {
+                  "type": "string",
+                  "description": "[relation, relationList, custom] fieldId used as the display field. Omit the key or pass \"DEFAULT\" to leave it unset (empty string and null are not allowed).",
+                  "minLength": 1
+                },
+                "relationListCountLimitValidation": {
+                  "type": "object",
+                  "description": "[relationList] Item count limit.",
+                  "properties": {
+                    "relationListCount": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "integer"
+                        },
+                        "max": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "relationListCount"
+                  ],
+                  "additionalProperties": false
+                },
+                "customFieldId": {
+                  "type": "string",
+                  "description": "[custom] fieldId of the referenced custom field. Required for custom. Must be defined in customFields of the same request."
+                },
+                "customFieldIds": {
+                  "type": "array",
+                  "description": "[repeater] fieldIds of the referenced custom fields. Required for repeater. Must be defined in customFields of the same request.",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "repeaterCountLimitValidation": {
+                  "type": "object",
+                  "description": "[repeater] Repeat count limit.",
+                  "properties": {
+                    "repeatCount": {
+                      "type": "object",
+                      "properties": {
+                        "min": {
+                          "type": "integer"
+                        },
+                        "max": {
+                          "type": "integer"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "repeatCount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "fieldId",
+                "name",
+                "kind"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 3
+}

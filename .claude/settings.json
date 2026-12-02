@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__microcms__microcms_get_api_list",
+      "mcp__microcms__microcms_get_api_info",
+      "mcp__microcms__microcms_get_list",
+      "mcp__microcms__microcms_get_content",
+      "mcp__microcms__microcms_get_list_meta",
+      "mcp__microcms__microcms_get_content_meta",
+      "mcp__microcms__microcms_update_content_draft_only"
+    ],
+    "deny": [
+      "mcp__microcms__microcms_create_content_published",
+      "mcp__microcms__microcms_create_content_draft",
+      "mcp__microcms__microcms_create_contents_bulk_published",
+      "mcp__microcms__microcms_create_contents_bulk_draft",
+      "mcp__microcms__microcms_update_content",
+      "mcp__microcms__microcms_delete_content",
+      "mcp__microcms__microcms_patch_content_status",
+      "mcp__microcms__microcms_patch_content_created_by",
+      "mcp__microcms__microcms_update_content_reservation",
+      "mcp__microcms__microcms_delete_media",
+      "mcp__microcms__microcms_upload_media",
+      "mcp__microcms__microcms_create_api",
+      "mcp__microcms__microcms_get_members",
+      "mcp__microcms__microcms_get_member"
+    ]
+  }
+}

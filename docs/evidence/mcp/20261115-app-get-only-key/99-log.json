@@ -1,0 +1,60 @@
+[
+  {
+    "method": "initialize",
+    "params": {
+      "protocolVersion": "2025-06-18",
+      "capabilities": {},
+      "clientInfo": {
+        "name": "mcp-probe",
+        "version": "0.1"
+      }
+    },
+    "http_status": 200,
+    "ms": 754
+  },
+  {
+    "method": "notifications/initialized",
+    "params": null,
+    "http_status": 200,
+    "ms": 90
+  },
+  {
+    "method": "tools/list",
+    "params": null,
+    "http_status": 200,
+    "ms": 135
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_api_list",
+      "arguments": {}
+    },
+    "http_status": 200,
+    "ms": 573
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list",
+      "arguments": {
+        "endpoint": "categories",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 912
+  },
+  {
+    "method": "tools/call",
+    "params": {
+      "name": "microcms_get_list",
+      "arguments": {
+        "endpoint": "announcements",
+        "limit": 3
+      }
+    },
+    "http_status": 200,
+    "ms": 342
+  }
+]

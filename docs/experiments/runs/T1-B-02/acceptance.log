@@ -1,0 +1,11 @@
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testCategoryListDecodes]' passed (0.006 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesAllFields]' passed (0.004 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesWhenOptionalKeysAreOmitted]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.010 (0.013) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoryWithoutOptionalFields]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDateWithoutFractionalSeconds]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.016) seconds
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.012 (0.017) seconds
+** TEST SUCCEEDED **

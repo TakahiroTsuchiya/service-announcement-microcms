@@ -1,0 +1,29 @@
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.005 (0.007) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBFallsBackOnMissingOrMalformed]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBParsesHex]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testCategoriesQueryItems]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testListState]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testModelHidesCategoriesThatAreNotVisible]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testUsesWhiteTextFollowsWCAGContrast]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testVisibleAnnouncementsDropsUnmatchedCategoriesAndKeepsOrder]' passed (0.000 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.005) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoryListWithMissingOptionalKeys]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDatesWithShortOrNoFraction]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesOptionalEnglishFields]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDisplayDatePrefersPublishedAt]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testLocalizedTextFallsBackToJapanese]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testUIStringsExistInBothLanguages]' passed (0.001 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.004 (0.006) seconds
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.321 (0.322) seconds
+Test Case '-[ServiceAnnouncementTests.PinnedAnnouncementTests testDecodesIsPinnedPresentNullOrMissing]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.PinnedAnnouncementTests testModelAppliesCategoryFilterToPinned]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.PinnedAnnouncementTests testPinnedComeFirstAndBothGroupsKeepAPIOrder]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.PinnedAnnouncementTests testPinnedInHiddenCategoryIsDropped]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.PinnedAnnouncementTests testPinnedQuery]' passed (0.000 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.341 (0.356) seconds
+	 Executed 31 tests, with 0 failures (0 unexpected) in 0.341 (0.357) seconds
+** TEST SUCCEEDED **

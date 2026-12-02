@@ -1,0 +1,184 @@
+diff --git a/ServiceAnnouncement/ContentListView.swift b/ServiceAnnouncement/ContentListView.swift
+index 3b97b2f..7c82ad3 100644
+--- a/ServiceAnnouncement/ContentListView.swift
++++ b/ServiceAnnouncement/ContentListView.swift
+@@ -23,6 +23,11 @@ struct ContentListView: View {
+                             HStack {
+                                 VStack(alignment: .leading) {
+                                     HStack {
++                                        if content.isPinned == true {
++                                            Image(systemName: "pin.fill")
++                                                .foregroundStyle(.orange)
++                                                .accessibilityLabel(Text("固定"))
++                                        }
+                                         CategoryBadge(category: content.category)
+ 
+                                         Text(content.displayDate, format: .dateTime)
+diff --git a/ServiceAnnouncement/Entity/News.swift b/ServiceAnnouncement/Entity/News.swift
+index f8b1e36..36a9c56 100644
+--- a/ServiceAnnouncement/Entity/News.swift
++++ b/ServiceAnnouncement/Entity/News.swift
+@@ -10,9 +10,11 @@ struct Announcement: Codable, Sendable {
+     /// Optional so hand-written fixtures without it still decode; microCMS always sends it for published content.
+     let publishedAt: Date?
+     let category: Category
++    /// "先頭に固定". Optional: unset, or absent from older responses, means not pinned.
++    let isPinned: Bool?
+ 
+     init(id: String, titleJa: String, titleEn: String? = nil, descriptionJa: String, descriptionEn: String? = nil,
+-         updatedAt: Date, publishedAt: Date? = nil, category: Category) {
++         updatedAt: Date, publishedAt: Date? = nil, category: Category, isPinned: Bool? = nil) {
+         self.id = id
+         self.titleJa = titleJa
+         self.titleEn = titleEn
+@@ -21,6 +23,7 @@ struct Announcement: Codable, Sendable {
+         self.updatedAt = updatedAt
+         self.publishedAt = publishedAt
+         self.category = category
++        self.isPinned = isPinned
+     }
+ }
+ 
+diff --git a/ServiceAnnouncement/Model.swift b/ServiceAnnouncement/Model.swift
+index 8278234..6491bf4 100644
+--- a/ServiceAnnouncement/Model.swift
++++ b/ServiceAnnouncement/Model.swift
+@@ -7,6 +7,8 @@ final class Model {
+     
+     var contentsResponse: ResponseContainer<Announcement>?
+     var categoriesResponse: ResponseContainer<Category>?
++    /// All pinned announcements, fetched separately so a pinned one on a later page still shows at the top.
++    var pinnedAnnouncements: [Announcement] = []
+     var isFetching: Bool = false
+     /// Set when the last fetch failed; cleared when the next one starts.
+     var didFailToFetch = false
+@@ -38,10 +40,20 @@ final class Model {
+         (categoriesResponse?.contents ?? []).filter { $0.isVisible == true }
+     }
+ 
+-    /// Fetched announcements whose category is one of `visibleCategories`.
++    /// Fetched announcements whose category is one of `visibleCategories`, pinned ones first.
+     var visibleAnnouncements: [Announcement] {
+-        Model.visibleAnnouncements(contentsResponse?.contents ?? [],
+-                                   visibleCategoryIDs: Set(visibleCategories.map(\.id)))
++        guard let contents = contentsResponse?.contents else { return [] }
++        let filteredIDs = Set(filteredCategories.map(\.id))
++        let pinned = pinnedAnnouncements.filter { filteredIDs.isEmpty || filteredIDs.contains($0.category.id) }
++        return Model.visibleAnnouncements(Model.pinnedFirst(pinned: pinned, contents: contents),
++                                          visibleCategoryIDs: Set(visibleCategories.map(\.id)))
++    }
++
++    /// `pinned` + `contents` without duplicates, pinned first; each group keeps its API order.
++    static func pinnedFirst(pinned: [Announcement], contents: [Announcement]) -> [Announcement] {
++        let pinnedIDs = Set(pinned.map(\.id))
++        let all = pinned + contents.filter { !pinnedIDs.contains($0.id) }
++        return all.filter { $0.isPinned == true } + all.filter { $0.isPinned != true }
+     }
+ 
+     static func categoriesQueryItems() -> [URLQueryItem] {
+@@ -66,9 +78,11 @@ final class Model {
+         do {
+             async let fetchContentsTask = fetchAnnouncements(offset: 0)
+             async let fetchCategoriesTask = fetchCategories()
++            async let fetchPinnedTask = fetchPinned()
+             
+             contentsResponse = try await fetchContentsTask
+             categoriesResponse = try await fetchCategoriesTask
++            pinnedAnnouncements = try await fetchPinnedTask.contents
+             try await fetchUntilVisibleCountExceeds(0)
+             lastFetchedAt = Date()
+         } catch {
+@@ -90,6 +104,16 @@ final class Model {
+         return try await get(components)
+     }
+     
++    /// Category filtering is applied client-side in `visibleAnnouncements`.
++    private func fetchPinned() async throws -> ResponseContainer<Announcement> {
++        var components = URLComponents(string: "https://\(microCMSServiceDomain).microcms.io/api/v1/announcements")!
++        components.queryItems = [
++            .init(name: "limit", value: "100"),  // ponytail: 1–2 pinned expected; page this if it ever exceeds 100
++            .init(name: "filters", value: "isPinned[equals]true"),
++        ]
++        return try await get(components)
++    }
++
+     private func fetchCategories() async throws -> ResponseContainer<Category> {
+         var components = URLComponents(string: "https://\(microCMSServiceDomain).microcms.io/api/v1/categories")!
+         components.queryItems = Model.categoriesQueryItems()
+diff --git a/ServiceAnnouncement/en.lproj/Localizable.strings b/ServiceAnnouncement/en.lproj/Localizable.strings
+index dbdec86..c5de29b 100644
+--- a/ServiceAnnouncement/en.lproj/Localizable.strings
++++ b/ServiceAnnouncement/en.lproj/Localizable.strings
+@@ -5,3 +5,4 @@
+ "お知らせを取得できませんでした" = "Couldn't load announcements";
+ "再読み込み" = "Reload";
+ "お知らせはありません" = "No announcements";
++"固定" = "Pinned";
+diff --git a/ServiceAnnouncement/ja.lproj/Localizable.strings b/ServiceAnnouncement/ja.lproj/Localizable.strings
+index d1f16fa..687d66e 100644
+--- a/ServiceAnnouncement/ja.lproj/Localizable.strings
++++ b/ServiceAnnouncement/ja.lproj/Localizable.strings
+@@ -5,3 +5,4 @@
+ "お知らせを取得できませんでした" = "お知らせを取得できませんでした";
+ "再読み込み" = "再読み込み";
+ "お知らせはありません" = "お知らせはありません";
++"固定" = "固定";
+diff --git a/ServiceAnnouncementTests/DecodingTests.swift b/ServiceAnnouncementTests/DecodingTests.swift
+index 249c940..aa80406 100644
+--- a/ServiceAnnouncementTests/DecodingTests.swift
++++ b/ServiceAnnouncementTests/DecodingTests.swift
+@@ -110,7 +110,53 @@ final class DecodingTests: XCTestCase {
+             let path = try XCTUnwrap(bundle.path(forResource: "Localizable", ofType: "strings", inDirectory: nil, forLocalization: lang))
+             let table = try XCTUnwrap(NSDictionary(contentsOfFile: path) as? [String: String])
+             XCTAssertEqual(Set(table.keys), ["キャンセル", "完了", "フィルター", "microCMS for お知らせ",
+-                                           "お知らせを取得できませんでした", "再読み込み", "お知らせはありません"], lang)
++                                           "お知らせを取得できませんでした", "再読み込み", "お知らせはありません", "固定"], lang)
+         }
+     }
+ }
++
++@MainActor
++final class PinnedTests: XCTestCase {
++    private func item(_ id: String, category: String = "vis", pinned: Bool? = nil) -> Announcement {
++        Announcement(id: id, titleJa: id, descriptionJa: "d", updatedAt: Date(timeIntervalSince1970: 0),
++                     category: Category(id: category, nameJa: category), isPinned: pinned)
++    }
++
++    func testDecodesIsPinnedAndToleratesAbsentOrNull() throws {
++        func decode(_ extra: String) throws -> Announcement {
++            let json = """
++            {"id":"a","updatedAt":"2026-11-15T00:00:00.000Z","titleJa":"t","descriptionJa":"d",
++             "category":{"id":"c","nameJa":"n"}\(extra)}
++            """.data(using: .utf8)!
++            return try microCMSJSONDecoder.decode(Announcement.self, from: json)
++        }
++        XCTAssertEqual(try decode(#","isPinned":true"#).isPinned, true)
++        XCTAssertEqual(try decode(#","isPinned":false"#).isPinned, false)
++        XCTAssertNil(try decode(#","isPinned":null"#).isPinned)
++        XCTAssertNil(try decode("").isPinned)
++    }
++
++    func testPinnedFirstKeepsRelativeOrderAndDeduplicates() {
++        let contents = [item("1"), item("p1", pinned: true), item("2", pinned: false), item("p2", pinned: true), item("3")]
++        // Pinned fetched separately; p3 is on a page not loaded yet.
++        let pinned = [item("p1", pinned: true), item("p2", pinned: true), item("p3", pinned: true)]
++        XCTAssertEqual(Model.pinnedFirst(pinned: pinned, contents: contents).map(\.id), ["p1", "p2", "p3", "1", "2", "3"])
++        XCTAssertEqual(Model.pinnedFirst(pinned: [], contents: contents).map(\.id), ["p1", "p2", "1", "2", "3"])
++    }
++
++    func testVisibleAnnouncementsRespectsVisibilityAndCategoryFilter() {
++        let model = Model()
++        model.categoriesResponse = .init(contents: [Category(id: "vis", nameJa: "v", isVisible: true),
++                                                    Category(id: "other", nameJa: "o", isVisible: true)], totalCount: 2)
++        model.pinnedAnnouncements = [item("pv", pinned: true), item("ph", category: "hidden", pinned: true),
++                                     item("po", category: "other", pinned: true)]
++        XCTAssertEqual(model.visibleAnnouncements, [], "nothing until the list itself has loaded")
++
++        model.contentsResponse = .init(contents: [item("1"), item("pv", pinned: true), item("2", category: "other")], totalCount: 3)
++        XCTAssertEqual(model.visibleAnnouncements.map(\.id), ["pv", "po", "1", "2"])
++
++        model.filteredCategories = [Category(id: "vis", nameJa: "v", isVisible: true)]
++        model.contentsResponse = .init(contents: [item("1")], totalCount: 1)
++        XCTAssertEqual(model.visibleAnnouncements.map(\.id), ["pv", "1"])
++    }
++}

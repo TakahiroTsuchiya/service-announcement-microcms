@@ -1,0 +1,12 @@
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testCategoryListDecodes]' passed (0.009 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesAllFields]' passed (0.003 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT1Tests testDecodesWhenOptionalKeysAreOmitted]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testCategoriesQueryUsesSortOrderAndVisibility]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testFallsBackOnMissingOrInvalidColor]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testParsesHexColor]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testTextColorFollowsContrast]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT2Tests testUnmappableAnnouncementsAreDropped]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT3Tests testEnglishPreferredWhenPresent]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT3Tests testFallsBackToJapaneseWhenEnglishMissingOrEmpty]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.AcceptanceT3Tests testJapaneseWhenNotPreferringEnglish]' passed (0.001 seconds).
+** TEST SUCCEEDED **

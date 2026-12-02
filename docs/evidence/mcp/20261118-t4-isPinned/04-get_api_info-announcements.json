@@ -1,0 +1,12 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"apiFields\":[{\"fieldId\":\"isPinned\",\"name\":\"先頭に固定\",\"kind\":\"boolean\",\"description\":null,\"required\":false,\"initialValue\":false},{\"fieldId\":\"titleJa\",\"name\":\"タイトル\",\"kind\":\"text\",\"description\":null,\"required\":true,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"isUnique\":false,\"initialValue\":null},{\"fieldId\":\"descriptionJa\",\"name\":\"詳細\",\"kind\":\"textArea\",\"description\":null,\"required\":true,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"initialValue\":null},{\"fieldId\":\"category\",\"name\":\"カテゴリー\",\"kind\":\"relation\",\"description\":null,\"required\":true,\"listViewFieldId\":\"DEFAULT\",\"referencedApiEndpoint\":\"categories\"},{\"fieldId\":\"titleEn\",\"name\":\"title\",\"kind\":\"text\",\"description\":null,\"required\":false,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"isUnique\":false,\"initialValue\":null},{\"fieldId\":\"descriptionEn\",\"name\":\"description\",\"kind\":\"textArea\",\"description\":null,\"required\":false,\"textSizeLimitValidation\":null,\"patternMatchValidation\":null,\"initialValue\":null}],\"customFields\":[]}"
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 8
+}

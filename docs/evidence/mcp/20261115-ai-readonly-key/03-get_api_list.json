@@ -1,0 +1,12 @@
+{
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"apis\":[{\"name\":\"categories\",\"endpoint\":\"categories\",\"type\":\"list\"},{\"name\":\"ANNOUNCEMENTS\",\"endpoint\":\"announcements\",\"type\":\"list\"}]}"
+      }
+    ]
+  },
+  "jsonrpc": "2.0",
+  "id": 4
+}

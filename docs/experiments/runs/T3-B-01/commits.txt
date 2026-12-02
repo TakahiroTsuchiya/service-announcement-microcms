@@ -1,0 +1,1 @@
+aa6d856 feat: show English content and UI strings when the device language is English (T3)

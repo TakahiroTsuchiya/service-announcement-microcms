@@ -1,0 +1,15 @@
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.010) seconds
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBFallsBackOnMissingOrInvalid]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testBackgroundRGBParsesHex]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testCategoriesQueryItems]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testUsesWhiteTextByContrast]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.CategoryDisplayTests testVisibleAnnouncementsDropsUnknownCategoriesAndKeepsOrder]' passed (0.001 seconds).
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesAnnouncementListResponse]' passed (0.001 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesCategoryListWithMissingOptionalKeys]' passed (0.000 seconds).
+Test Case '-[ServiceAnnouncementTests.DecodingTests testDecodesDatesWithShortOrNoFraction]' passed (0.001 seconds).
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.015 (0.021) seconds
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.015 (0.022) seconds
+** TEST SUCCEEDED **

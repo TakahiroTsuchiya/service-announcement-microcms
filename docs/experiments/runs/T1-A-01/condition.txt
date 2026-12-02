@@ -1,0 +1,5 @@
+== condition status (<runs>/T1-A-01) ==
+MCP config : disabled
+Skills dir : disabled
+-- claude mcp list (project scope) --
+(no microcms MCP server registered)

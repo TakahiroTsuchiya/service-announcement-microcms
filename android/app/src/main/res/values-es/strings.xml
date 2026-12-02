@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Avisos de microCMS</string>
+    <string name="app_title">Avisos de microCMS</string>
+    <string name="filter">Filtrar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="done">Listo</string>
+    <string name="load_failed">No se pudieron cargar los avisos</string>
+    <string name="reload">Volver a cargar</string>
+    <string name="no_announcements">No hay avisos</string>
+    <string name="pinned">Fijado</string>
+    <string name="back">Atrás</string>
+    <string name="select_announcement">Selecciona un aviso</string>
+</resources>

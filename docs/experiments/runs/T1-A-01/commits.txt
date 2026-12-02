@@ -1,0 +1,1 @@
+e7ea3bd fix: match Codable models to the current microCMS schema

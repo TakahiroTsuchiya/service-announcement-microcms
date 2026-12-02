@@ -1,0 +1,1 @@
+0d76aa6 feat: show English content and UI when the device language is English
